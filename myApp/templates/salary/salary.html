@@ -1,0 +1,156 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+<style>
+  .page-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+  }
+
+  .top-bar {
+    text-align: right;
+    margin-bottom: 15px;
+  }
+
+  .add-btn {
+    padding: 10px 16px;
+    background: #27ae60;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  .add-btn:hover {
+    background: #1e8449;
+  }
+
+  .table-wrapper {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background: #2c3e50;
+    color: #fff;
+  }
+
+  th, td {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  th {
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #eee;
+  }
+
+  tbody tr:hover {
+    background: #f4f8fb;
+  }
+
+  .status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .paid {
+    background: #eafaf1;
+    color: #27ae60;
+  }
+
+  .pending {
+    background: #fef5e7;
+    color: #f39c12;
+  }
+
+  .action-btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    text-decoration: none;
+    margin-right: 6px;
+    font-weight: 500;
+  }
+
+  .edit-btn {
+    background: #f1c40f;
+    color: #2c3e50;
+  }
+
+  .edit-btn:hover {
+    background: #d4ac0d;
+  }
+
+  .delete-btn {
+    background: #e74c3c;
+    color: #fff;
+  }
+
+  .delete-btn:hover {
+    background: #c0392b;
+  }
+</style>
+
+<h1 class="page-title">Welcome To Information</h1>
+
+<div class="top-bar">
+  <a href="{% url 'addsalary' %}" class="add-btn">+ Add Salary</a>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Employee Name</th>
+        <th>Month</th>
+        <th>Status</th>
+        <th>Basic Salary</th>
+        <th>Bonus</th>
+        <th>Total Salary</th>
+        <th style="width:160px;">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for i in data %}
+      <tr>
+        <td>{{ i.employee }}</td>
+        <td>{{ i.month }}</td>
+        <td>
+          <span class="status {% if i.status == 'Paid' %}paid{% else %}pending{% endif %}">
+            {{ i.status }}
+          </span>
+        </td>
+        <td>{{ i.basic_salary }}</td>
+        <td>{{ i.bonus }}</td>
+        <td><strong>{{ i.total_salary }}</strong></td>
+        <td>
+          <a href="{% url 'edit_salary' i.id %}" class="action-btn edit-btn">Edit</a>
+          <a href="{% url 'delete_salary' i.id %}" class="action-btn delete-btn">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock body %}

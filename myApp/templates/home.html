@@ -1,0 +1,90 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome | Learning Django Forms</title>
+    <style>
+        {% comment %} * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        } {% endcomment %}
+
+        .home-container {
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-group a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 25px;
+            text-decoration: none;
+            color: #fff;
+            background: #667eea;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-group a:hover {
+            background: #5563d6;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="home-container">
+        <h1>Welcome to Learning Django Forms 🚀</h1>
+        <p>
+            This project helps you understand how Django forms work,
+            including form validation, model forms, and user input handling.
+            Start learning and build powerful web applications step by step.
+        </p>
+
+ 
+
+        <div class="footer">
+            © 2026 | Learning Django Forms
+        </div>
+    </div>
+
+</body>
+</html>
+
+{% endblock body %}
+    

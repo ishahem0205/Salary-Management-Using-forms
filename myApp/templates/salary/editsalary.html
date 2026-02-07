@@ -1,0 +1,87 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+<style>
+  .form-container {
+    max-width: 550px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .form-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+  }
+
+  form p {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #34495e;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.15);
+  }
+
+  button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    background: #27ae60;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #1e8449;
+  }
+
+  .errorlist {
+    margin: 5px 0;
+    padding: 0;
+    list-style: none;
+    color: #e74c3c;
+    font-size: 13px;
+  }
+</style>
+
+<div class="form-container">
+  <h1>Welcome To Salary</h1>
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ Salary.as_p }}
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+{% endblock body %}
